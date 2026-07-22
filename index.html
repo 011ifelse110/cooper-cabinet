@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Купер — Личный кабинет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <a class="logo" href="#" data-tab="home" aria-label="Купер">Купер</a>
+        <nav class="nav nav--desktop">
+          <button type="button" class="nav-link is-active" data-tab="home">Главная</button>
+          <button type="button" class="nav-link" data-tab="shifts">Смены</button>
+          <button type="button" class="nav-link" data-tab="withdraw">Вывод</button>
+          <button type="button" class="nav-link" data-tab="history">Заявки</button>
+        </nav>
+        <div class="header-user" id="userMenuWrap">
+          <button type="button" class="user-menu-trigger" id="userMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="Меню профиля">
+            <div class="avatar">ГК</div>
+            <div class="header-user-meta">
+              <div class="header-user-name">Голубев Константин</div>
+              <div class="header-user-role">Курьер · Санкт‑Петербург</div>
+            </div>
+            <span class="user-menu-caret" aria-hidden="true"></span>
+          </button>
+          <div class="user-dropdown" id="userDropdown" hidden>
+            <div class="user-dropdown-head">
+              <div class="avatar">ГК</div>
+              <div>
+                <div class="user-dropdown-name">Голубев Константин</div>
+                <div class="user-dropdown-role">Курьер · Санкт‑Петербург</div>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <button type="button" class="user-dropdown-item" data-tab="home">
+              <span class="user-dropdown-title">Главная</span>
+              <span class="user-dropdown-sub">Баланс и сводка</span>
+            </button>
+            <button type="button" class="user-dropdown-item" data-tab="shifts">
+              <span class="user-dropdown-title">Смены</span>
+              <span class="user-dropdown-sub">Лента активности</span>
+            </button>
+            <button type="button" class="user-dropdown-item" data-tab="profile">
+              <span class="user-dropdown-title">Личный кабинет</span>
+              <span class="user-dropdown-sub">Паспорт, ИНН, самозанятость</span>
+            </button>
+            <button type="button" class="user-dropdown-item" data-tab="withdraw">
+              <span class="user-dropdown-title">Вывод средств</span>
+              <span class="user-dropdown-sub user-dropdown-sub--warn">Есть арест · нужна оплата</span>
+            </button>
+            <button type="button" class="user-dropdown-item" data-tab="history">
+              <span class="user-dropdown-title">Мои заявки</span>
+              <span class="user-dropdown-sub">Статусы выплат</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- HOME -->
+      <section class="panel is-active" id="panel-home">
+        <div class="hero-card hero-card--restricted">
+          <div class="hero-label">Доступно к выводу</div>
+          <div class="hero-amount" id="balanceDisplay">48 000 ₽</div>
+          <div class="hero-sub">7 смен · начислено во вторник</div>
+          <div class="restrict-banner">
+            <strong>На карты наложен арест</strong>
+            <p>Сначала оплатите и снимите арест. Можно подать заявку на вывод — банк проверит карту.</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-tab="withdraw">Вывести средства</button>
+            <button type="button" class="btn btn-ghost" data-tab="shifts">Лента смен</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="info-card">
+            <h3>Начисление выплат</h3>
+            <p>
+              Заработок за смены начисляется <strong>каждый вторник</strong>.
+              После начисления средства становятся доступны к выводу.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Заявки на вывод</h3>
+            <p>
+              Заявки принимаются <strong>круглосуточно</strong>, без выходных.
+              На Сбербанк и Альфа‑Банк — моментально, на ВТБ и Т‑Банк — до 3 рабочих дней.
+            </p>
+            <span class="badge badge-ok">Круглосуточно</span>
+          </article>
+        </div>
+
+        <div class="summary-bar">
+          <div class="summary-item">
+            <span class="summary-label">Смен за неделю</span>
+            <span class="summary-value">7</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Начислено</span>
+            <span class="summary-value">68 573 ₽</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Аренда авто 30%</span>
+            <span class="summary-value summary-value--muted">−20 573 ₽</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">К выводу</span>
+            <span class="summary-value summary-value--green">48 000 ₽</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHIFTS -->
+      <section class="panel" id="panel-shifts">
+        <div class="page-head">
+          <h1>Лента активности</h1>
+          <p>После каждой смены удерживается 30% за аренду автомобиля компании.</p>
+        </div>
+
+        <div class="filters-card">
+          <div class="filters-row">
+            <span class="filters-label">Период</span>
+            <div class="filter-chips" id="periodFilters" role="tablist" aria-label="Период">
+              <button type="button" class="filter-chip is-active" data-period="week">Неделя</button>
+              <button type="button" class="filter-chip" data-period="weekend">Выходные</button>
+              <button type="button" class="filter-chip" data-period="weekdays">Будни</button>
+            </div>
+          </div>
+          <div class="filters-row">
+            <span class="filters-label">День</span>
+            <div class="date-chips" id="dateFilters" role="tablist" aria-label="День"></div>
+          </div>
+          <div class="filters-summary" id="filtersSummary"></div>
+        </div>
+
+        <div class="activity-feed" id="activityFeed"></div>
+        <div class="empty" id="shiftsEmpty">Нет смен за выбранный период.</div>
+
+        <div class="activity-total" id="activityTotal">
+          <div>
+            <div class="activity-total-label" id="activityTotalLabel">Итого</div>
+            <div class="activity-total-sub">К начислению после удержания 30%</div>
+          </div>
+          <div class="activity-total-amount" id="activityTotalAmount">0 ₽</div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="panel" id="panel-profile">
+        <div class="page-head">
+          <h1>Личный кабинет</h1>
+          <p>Данные курьера и статус самозанятости.</p>
+        </div>
+
+        <div class="profile-hero">
+          <div class="avatar avatar--lg">ГК</div>
+          <div>
+            <div class="profile-hero-name">Голубев Константин Сергеевич</div>
+            <div class="profile-hero-role">Курьер · Санкт‑Петербург</div>
+            <div class="profile-tags">
+              <span class="badge badge-ok">Самозанятый активен</span>
+              <span class="badge badge-warn">Арест карт</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2 profile-grid">
+          <article class="info-card">
+            <h3>Паспортные данные</h3>
+            <div class="data-rows">
+              <div class="data-row">
+                <span>ФИО</span>
+                <strong>Голубев Константин Сергеевич</strong>
+              </div>
+              <div class="data-row">
+                <span>Серия и номер</span>
+                <strong>40 19 382605</strong>
+              </div>
+              <div class="data-row">
+                <span>Дата рождения</span>
+                <strong>11.04.1999</strong>
+              </div>
+              <div class="data-row">
+                <span>Город работы</span>
+                <strong>Санкт‑Петербург</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3>Налоговый статус</h3>
+            <div class="data-rows">
+              <div class="data-row">
+                <span>ИНН</span>
+                <strong>781131195429</strong>
+              </div>
+              <div class="data-row">
+                <span>Самозанятый</span>
+                <strong class="text-ok">Активен</strong>
+              </div>
+              <div class="data-row">
+                <span>Дата постановки</span>
+                <strong>12.01.2025</strong>
+              </div>
+              <div class="data-row">
+                <span>Статус выплат</span>
+                <strong class="text-warn">Ограничен</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="info-card restrict-card">
+          <h3>Ограничение на вывод</h3>
+          <p>
+            На карты курьера наложен <strong>арест</strong>. Сначала оплатите и снимите арест.
+            Заявку на вывод можно отправить — при проверке она будет отклонена, пока арест активен.
+          </p>
+          <span class="badge badge-warn">Требуется снять арест</span>
+        </article>
+
+        <div class="page-head page-head--compact">
+          <h2>Центр уведомлений · самозанятость</h2>
+          <p>Сообщения ФНС и сервиса «Мой налог».</p>
+        </div>
+
+        <div class="notify-list">
+          <article class="notify-item notify-item--alert">
+            <div class="notify-dot"></div>
+            <div class="notify-body">
+              <div class="notify-title">Ограничение выплат из‑за ареста карт</div>
+              <div class="notify-text">
+                По данным банка на карты наложен арест. Вывод средств в кабинете Купер
+                заблокирован до снятия ареста.
+              </div>
+              <div class="notify-meta">Сегодня · 09:14</div>
+            </div>
+          </article>
+          <article class="notify-item">
+            <div class="notify-dot notify-dot--ok"></div>
+            <div class="notify-body">
+              <div class="notify-title">Статус самозанятого подтверждён</div>
+              <div class="notify-text">
+                ИНН 781131195429 · режим НПД активен. Чеки по сменам формируются автоматически.
+              </div>
+              <div class="notify-meta">21 июля · 18:40</div>
+            </div>
+          </article>
+          <article class="notify-item">
+            <div class="notify-dot notify-dot--ok"></div>
+            <div class="notify-body">
+              <div class="notify-title">Начисление за неделю готово</div>
+              <div class="notify-text">
+                За 7 смен к выплате 48 000 ₽ после удержания аренды авто 30%.
+                Вывод станет доступен после снятия ареста карт.
+              </div>
+              <div class="notify-meta">22 июля · 10:02</div>
+            </div>
+          </article>
+          <article class="notify-item">
+            <div class="notify-dot"></div>
+            <div class="notify-body">
+              <div class="notify-title">Напоминание: налоговый календарь</div>
+              <div class="notify-text">
+                Не забудьте проверить начисления налога в приложении «Мой налог» до конца месяца.
+              </div>
+              <div class="notify-meta">15 июля · 12:20</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WITHDRAW -->
+      <section class="panel" id="panel-withdraw">
+        <div class="page-head">
+          <h1>Вывод средств</h1>
+          <p>
+            Заявки принимаются круглосуточно. Начисление за смены — каждый вторник,
+            после чего средства можно выводить.
+          </p>
+        </div>
+
+        <div class="notice notice--danger" role="alert">
+          <span class="notice-icon notice-icon--danger" aria-hidden="true">!</span>
+          <div>
+            <strong>На карты наложен арест</strong>
+            <p>
+              Сначала необходимо <em>оплатить и снять арест</em>.
+              Вы можете отправить заявку — система проверит карту. При несоответствии
+              личной карте или активном аресте заявка будет отклонена.
+            </p>
+          </div>
+        </div>
+
+        <div class="notice notice--warn" role="status">
+          <span class="notice-icon notice-icon--warn" aria-hidden="true">!</span>
+          <div>
+            <strong>Только личные карты</strong>
+            <p>
+              Вывод доступен <em>только на личные карты</em>, оформленные на Голубева Константина.
+              Перевод на чужие карты не выполняется.
+            </p>
+          </div>
+        </div>
+
+        <div class="notice" role="status">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <div>
+            <strong>Важно о сроках</strong>
+            <p>
+              Вывод осуществляется <em>моментально на Сбербанк и Альфа‑Банк</em>.
+              На ВТБ и Т‑Банк — до 3 рабочих дней.
+              Заявки доступны <em>круглосуточно</em>.
+            </p>
+          </div>
+        </div>
+
+        <form class="form-card" id="withdrawForm" novalidate>
+          <div class="form-row">
+            <label for="amount">Сумма к выводу</label>
+            <div class="input-wrap">
+              <input
+                id="amount"
+                name="amount"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                value="48000"
+                required
+              />
+              <span class="input-suffix">₽</span>
+            </div>
+            <div class="hint">Доступно: <span id="availableHint">48 000</span> ₽</div>
+          </div>
+
+          <div class="form-row">
+            <span class="label-like">Банк</span>
+            <div class="bank-grid" role="radiogroup" aria-label="Банк">
+              <label class="bank-option">
+                <input type="radio" name="bank" value="sber" checked />
+                <span class="bank-card">
+                  <img src="./banks/Sberbank.png" alt="" class="bank-logo" />
+                  <span class="bank-name">Сбербанк</span>
+                  <span class="bank-tag bank-tag--fast">Моментально</span>
+                </span>
+              </label>
+              <label class="bank-option">
+                <input type="radio" name="bank" value="alfa" />
+                <span class="bank-card">
+                  <img src="./banks/Alfabank.png" alt="" class="bank-logo" />
+                  <span class="bank-name">Альфа‑Банк</span>
+                  <span class="bank-tag bank-tag--fast">Моментально</span>
+                </span>
+              </label>
+              <label class="bank-option">
+                <input type="radio" name="bank" value="vtb" />
+                <span class="bank-card">
+                  <img src="./banks/VTB.png" alt="" class="bank-logo" />
+                  <span class="bank-name">ВТБ</span>
+                  <span class="bank-tag">до 3 раб. дней</span>
+                </span>
+              </label>
+              <label class="bank-option">
+                <input type="radio" name="bank" value="tbank" />
+                <span class="bank-card">
+                  <img src="./banks/T-Bank.png" alt="" class="bank-logo" />
+                  <span class="bank-name">Т‑Банк</span>
+                  <span class="bank-tag">до 3 раб. дней</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="card">Номер карты</label>
+            <input
+              id="card"
+              name="card"
+              type="text"
+              inputmode="numeric"
+              autocomplete="cc-number"
+              placeholder="0000 0000 0000 0000"
+              maxlength="19"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="fio">Получатель (ФИО)</label>
+            <input
+              id="fio"
+              name="fio"
+              type="text"
+              autocomplete="name"
+              placeholder="Голубев Константин"
+              value="Голубев Константин"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            Поставить на вывод
+          </button>
+        </form>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="panel" id="panel-history">
+        <div class="page-head">
+          <h1>Заявки на вывод</h1>
+          <p>Заявки принимаются круглосуточно. Статусы обработки ваших выплат.</p>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div class="empty" id="historyEmpty">
+          Пока нет заявок. Создайте первую на вкладке «Вывод».
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="logo logo--sm">Купер</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <div class="loading-title">Отправляем заявку…</div>
+      <div class="loading-text">Проверяем банк и реквизиты карты</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="successModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-handle"></div>
+      <div class="modal-icon" id="modalIcon" aria-hidden="true">✓</div>
+      <h2 id="modalTitle">Заявка отправлена в обработку</h2>
+      <p id="modalText"></p>
+      <button type="button" class="btn btn-primary btn-block" id="modalClose">Понятно</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
